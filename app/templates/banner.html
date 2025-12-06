@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Full Degen Monad Banner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: "Archivo Black", sans-serif;
+}
+
+.banner {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Monad core gradient */
+  background: radial-gradient(circle at center,
+    #8b2cff 0%,
+    #7417ff 15%,
+    #4b00b5 35%,
+    #200040 70%,
+    #000 100%
+  );
+
+  animation: bgPulse 6s ease-in-out infinite;
+}
+
+/* Background pulsing */
+@keyframes bgPulse {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+
+/* Floating crypto icons */
+.icon {
+  position: absolute;
+  width: 120px;
+  opacity: 0.12;
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+
+/* BTC */
+#btc { top: 10%; left: 15%; }
+/* ETH */
+#eth { top: 70%; left: 10%; animation-delay: 2s; }
+/* SOL */
+#sol { top: 20%; right: 10%; animation-delay: 4s; }
+/* MONAD swirl icon */
+#monad { bottom: 15%; right: 25%; animation-delay: 6s; }
+
+/* Text container */
+.text {
+  font-size: 120px;
+  color: #e7c6ff;
+  letter-spacing: 5px;
+  position: relative;
+
+  /* Heavy neon glow */
+  text-shadow:
+    0 0 12px #b347ff,
+    0 0 25px #d400ff,
+    0 0 45px #7b2ff7,
+    0 0 90px #bf00ff;
+
+  animation: pulse 2.4s infinite ease-in-out;
+}
+
+/* Neon pulsing */
+@keyframes pulse {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.6); }
+}
+
+/* Glitch layers */
+.text::before,
+.text::after {
+  content: "BTC OVER 100K";
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.text::before {
+  color: #ff00d4;
+  transform: translate(5px, 0);
+  animation: glitch1 0.6s infinite;
+}
+
+.text::after {
+  color: #00eaff;
+  transform: translate(-5px, 0);
+  animation: glitch2 0.8s infinite;
+}
+
+@keyframes glitch1 {
+  0% { transform: translate(3px,0); }
+  50% { transform: translate(8px,-2px); }
+  100% { transform: translate(3px,0); }
+}
+
+@keyframes glitch2 {
+  0% { transform: translate(-3px,0); }
+  50% { transform: translate(-10px,2px); }
+  100% { transform: translate(-3px,0); }
+}
+
+/* Animated noise overlay */
+.noise {
+  position: absolute;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  mix-blend-mode: overlay;
+  opacity: 0.25;
+  animation: noiseShift 0.35s steps(3) infinite;
+  pointer-events: none;
+}
+
+@keyframes noiseShift {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(10px,-10px); }
+  50% { transform: translate(-10px,5px); }
+  75% { transform: translate(5px,10px); }
+  100% { transform: translate(0,0); }
+}
+
+@media(max-width:900px){
+  .text { font-size: 70px; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+
+  <!-- BTC ICON -->
+  <svg id="btc" class="icon" viewBox="0 0 32 32" fill="#f7931a">
+    <path d="M16 0C7.164 0 0 7.163 0 16s7.164 16 16 16 16-7.163 16-16S24.836 0 16 0zm1.237 23.512v2.26h-1.75v-2.19c-1.155-.036-2.352-.36-3.04-.74l.48-2.09c.75.38 1.82.75 2.98.75.96 0 1.61-.38 1.61-1.06 0-.65-.54-1.06-1.77-1.5l-.87-.36c-2.01-.75-3.35-1.79-3.35-3.84 0-1.85 1.26-3.28 3.28-3.72v-2.2h1.75v2.09c1.15.03 1.95.27 2.54.52l-.48 2.02c-.45-.19-1.23-.57-2.5-.57-1.09 0-1.45.47-1.45.97 0 .57.57.94 1.93 1.5l.83.33c2.28.91 3.38 2.02 3.38 4 0 1.89-1.33 3.41-3.42 3.82z"/>
+  </svg>
+
+  <!-- ETH ICON -->
+  <svg id="eth" class="icon" viewBox="0 0 256 417" fill="#ffffff">
+    <path d="M127.6 0l-1.3 12.4v267.1l1.3 1.3 127.5-75.1z"/>
+    <path d="M127.6 0L0 205.7l127.6 75.1V148.1z"/>
+    <path d="M127.6 310.1l-0.8 1v105.8l0.8 2.3 127.6-179.8z"/>
+    <path d="M127.6 419.2V310.1L0 239.4z"/>
+  </svg>
+
+  <!-- SOL ICON -->
+  <svg id="sol" class="icon" viewBox="0 0 398 312" fill="#14f195">
+    <rect x="0" y="0" width="398" height="60" rx="30"/>
+    <rect x="0" y="126" width="398" height="60" rx="30"/>
+    <rect x="0" y="252" width="398" height="60" rx="30"/>
+  </svg>
+
+  <!-- MONAD swirl icon -->
+  <svg id="monad" class="icon" viewBox="0 0 200 200" fill="#bf00ff">
+    <circle cx="100" cy="100" r="80" stroke="#bf00ff" stroke-width="12" fill="none"/>
+    <circle cx="100" cy="100" r="40" fill="#bf00ff"/>
+  </svg>
+
+  <div class="text">BTC OVER 100K</div>
+
+  <div class="noise"></div>
+</div>
+
+</body>
+</html>
